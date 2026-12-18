@@ -9,6 +9,7 @@ const test = require('node:test');
 const { normalizeHttpUrl, isPublicIp } = require('../utils/urlSafety');
 const { fetchPage, analyzeWebsite } = require('../services/websiteAudit.service');
 const { normalisePageSpeedPayload } = require('../services/pagespeed.service');
+const { generateOutreachEmail, composeAuditOutreach } = require('../services/openai.service');
 const { DISCOVERY_CATEGORIES, NOMINATIM_MIN_INTERVAL_MS, boundedBox, overpassQuery, normalizeElement, extractPublicBusinessEmails } = require('../controllers/discovery.controller');
 const { app } = require('../server');
 
@@ -166,4 +167,51 @@ test('health stays public while protected routes fail closed and OAuth rejects i
     const oauthSession = await fetch(`${base}/api/auth/session`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken: 'invalid' }) });
     assert.equal(oauthSession.status, sessionStatus);
   });
+});
+
+test('outreach composer produces a concise, truthful zero-cost email across tones without an OpenAI key', async () => {
+  const email = composeAuditOutreach({
+    businessName: 'Brightside Dental',
+    url: 'https://www.brightsidedental.example',
+    scores: { seo: 52, speed: 60, mobile: 55 },
+    issues: [{ title: 'Missing Meta Description' }, { title: 'Missing HSTS Header' }],
+    senderName: 'Riya Patel',
+    senderCompany: 'PixelCraft Studio',
+    tone: 'technical',
+  });
+  assert.match(email, /^Subject: Quick technical review of brightsidedental\.example/m);
+  assert.match(email, /missing meta description/i);
+  assert.match(email, /Riya Patel/);
+  assert.match(email, /PixelCraft Studio/);
+
+  const generated = await generateOutreachEmail({
+    businessName: 'Brightside Dental',
+    url: 'https://brightsidedental.example',
+    scores: { seo: 52, speed: 60, mobile: 55 },
+    issues: [{ title: 'Missing Meta Description', desc: 'No description tag' }],
+    senderName: 'Riya Patel',
+    senderCompany: 'PixelCraft Studio',
+    tone: 'consultative',
+  });
+  assert.ok(generated.email.length > 40);
+  assert.ok(['openai', 'groq', 'gemini', 'audit-composer'].includes(generated.provider));
+});
+
+test('all workspace HTML pages preserve clean markup and exclude stale fake plan/quota strings', async () => {
+  const [crmMarkup, settingsMarkup, reportMarkup, loginMarkup, mainRuntime] = await Promise.all([
+    fs.readFile(path.resolve(__dirname, '../../frontend/crm.html'), 'utf8'),
+    fs.readFile(path.resolve(__dirname, '../../frontend/settings.html'), 'utf8'),
+    fs.readFile(path.resolve(__dirname, '../../frontend/reports.html'), 'utf8'),
+    fs.readFile(path.resolve(__dirname, '../../frontend/login.html'), 'utf8'),
+    fs.readFile(path.resolve(__dirname, '../../frontend/js/main.js'), 'utf8'),
+  ]);
+  for (const [name, markup] of [['crm', crmMarkup], ['settings', settingsMarkup], ['reports', reportMarkup]]) {
+    assert.doesNotMatch(markup, /<button\b[^>]*>[^<]*<\/div>/i, `${name}.html must not have unclosed button before </div>`);
+    assert.doesNotMatch(markup, /Pro Plan|87 \/ 200 audits used|Alex Johnson|Feature coming soon|support@wchai\.com/i, `${name}.html must not contain stale placeholder copy`);
+  }
+  assert.match(reportMarkup, /id="outreach-modal"/);
+  assert.match(reportMarkup, /id="save-audit-lead-btn"/);
+  assert.match(crmMarkup, /id="export-crm-btn"/);
+  assert.match(loginMarkup, /index\.html#legal/);
+  assert.match(mainRuntime, /'Not audited'/);
 });

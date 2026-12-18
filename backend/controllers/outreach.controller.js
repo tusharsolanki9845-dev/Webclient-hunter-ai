@@ -25,9 +25,11 @@ function extractSubject(email) {
 }
 
 async function generateOutreach(req, res) {
-  const { businessName, url, scores, issues = [], senderName, senderCompany, leadId } = req.body;
+  const { businessName, url, scores, issues = [], senderName, senderCompany, leadId, tone } = req.body;
   const ownedLeadId = await verifyLeadOwnership(req.supabase, leadId, req.user.id);
-  const email = await generateOutreachEmail({ businessName, url, scores, issues, senderName, senderCompany });
+  const generated = await generateOutreachEmail({ businessName, url, scores, issues, senderName, senderCompany, tone });
+  const email = typeof generated === 'string' ? generated : generated.email;
+  const provider = typeof generated === 'string' ? 'openai' : generated.provider;
 
   const { data, error } = await req.supabase.from('outreach_messages').insert({
     user_id: req.user.id,
@@ -38,7 +40,7 @@ async function generateOutreach(req, res) {
   }).select().single();
   if (error) throw error;
 
-  return res.json({ data: { email, messageId: data.id, generatedAt: new Date().toISOString() } });
+  return res.json({ data: { email, provider, messageId: data.id, generatedAt: new Date().toISOString() } });
 }
 
 module.exports = { generateOutreach };

@@ -107,6 +107,7 @@ const outreachRules = [
   body('issues').optional().isArray({ max: 10 }).withMessage('issues must contain at most 10 items'),
   body('issues.*.title').optional().isString().trim().isLength({ max: 200 }),
   body('issues.*.desc').optional().isString().trim().isLength({ max: 600 }),
+  body('tone').optional().isIn(['consultative', 'direct', 'technical']).withMessage('Invalid outreach tone'),
   body('leadId').optional().isUUID().withMessage('leadId must be a UUID'),
 ];
 
@@ -128,6 +129,10 @@ const profileRules = [
     .custom(value => { if (!value) return true; normalizeHttpUrl(value); return true; }).withMessage('Website must be a valid HTTP or HTTPS URL'),
 ];
 
+const passwordUpdateRules = [
+  body('newPassword').isString().isLength({ min: 12, max: 128 }).withMessage('New password must be 12–128 characters'),
+];
+
 module.exports = {
   LEAD_STATUSES,
   validate,
@@ -144,4 +149,5 @@ module.exports = {
   signupRules,
   loginRules,
   profileRules,
+  passwordUpdateRules,
 };

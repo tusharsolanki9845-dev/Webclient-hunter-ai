@@ -3,33 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Website checks – WebClient Hunter</title>
+  <title>Website checks – WebClient Hunter AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20260822-prospect-ui">
 </head>
 <body>
   <div class="app-layout">
     <aside class="sidebar" id="sidebar">
-      <a href="index.html" class="sidebar-brand"><div class="nav-logo-icon">◉</div> WebClient Hunter</a>
+      <a href="index.html" class="sidebar-brand"><div class="nav-logo-icon">🎯</div> WC Hunter AI</a>
       <nav class="sidebar-nav">
         <div class="sidebar-section-label">Workspace</div>
-        <a href="dashboard.html"><span class="nav-icon">⌂</span> Dashboard</a>
-        <a href="search.html"><span class="nav-icon">⌕</span> Prospect list</a>
-        <a href="reports.html" class="active"><span class="nav-icon">▣</span> Website checks</a>
-        <a href="crm.html"><span class="nav-icon">☷</span> CRM pipeline</a>
+        <a href="dashboard.html"><span class="nav-icon">🏠</span> Dashboard</a>
+        <a href="search.html"><span class="nav-icon">🔎</span> Prospect list</a>
+        <a href="reports.html" class="active"><span class="nav-icon">📊</span> Website checks</a>
+        <a href="crm.html"><span class="nav-icon">📋</span> CRM pipeline</a>
         <div class="sidebar-section-label">Account</div>
-        <a href="settings.html"><span class="nav-icon">⚙</span> Settings</a>
+        <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
       </nav>
-      <div class="sidebar-upgrade"><div class="sidebar-upgrade-label">Evidence-first workspace</div><div class="sidebar-upgrade-sub">User-triggered source checks only</div></div>
-      <div class="sidebar-footer"><div class="sidebar-user"><div class="avatar">WC</div><div><div class="sidebar-user-name">Account</div><div class="sidebar-user-plan">Your workspace</div></div></div><button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" type="button">Sign out</button></div>
+      <div class="sidebar-upgrade">
+        <div class="sidebar-upgrade-label">Evidence-first workspace</div>
+        <div class="sidebar-upgrade-sub">User-triggered source checks only</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar">WC</div>
+          <div>
+            <div class="sidebar-user-name">Account</div>
+            <div class="sidebar-user-plan">Your workspace</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" type="button">Sign out</button>
+      </div>
     </aside>
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
     <div class="main-content">
-      <header class="topbar"><div class="topbar-left"><button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button><span class="topbar-title">Website checks</span></div><div class="topbar-right"><button class="dark-toggle" aria-label="Toggle theme">◐</button><button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print</button></div></header>
+      <header class="topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button><span class="topbar-title">Website checks</span></div>
+        <div class="topbar-right">
+          <button class="dark-toggle" aria-label="Toggle theme">🌙</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print</button>
+        </div>
+      </header>
       <main class="page-content" id="report-section">
         <section class="glass-card fade-in" style="padding:22px;margin-bottom:20px" aria-labelledby="audit-form-title">
           <span class="eyebrow">Manual, source-labelled checks</span>
@@ -44,7 +62,23 @@
         </section>
 
         <section class="audit-header fade-in" aria-labelledby="selected-site-title">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px"><div><div id="audit-source-label" style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:6px">Heuristic website checks</div><h2 class="audit-business-name" id="selected-site-title" style="color:#fff;margin-bottom:4px">No website selected</h2><div class="audit-url">Enter a public website URL to begin.</div><div style="font-size:.78rem;opacity:.65;margin-top:6px" id="audit-date">No report yet</div></div><button class="btn btn-outline-white btn-sm" type="button" onclick="window.print()">Print report</button></div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px">
+            <div>
+              <div id="audit-source-label" style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:6px">Heuristic website checks</div>
+              <h2 class="audit-business-name" id="selected-site-title" style="color:#fff;margin-bottom:4px">No website selected</h2>
+              <div class="audit-url">Enter a public website URL to begin.</div>
+              <div style="font-size:.78rem;opacity:.75;margin-top:6px" id="audit-date">No report yet</div>
+              <div class="security-badge-bar" id="audit-extra-chips" hidden>
+                <span class="security-chip" id="score-security-chip">Security headers: —</span>
+                <span class="security-chip" id="response-time-chip">Response timing: —</span>
+              </div>
+            </div>
+            <div class="audit-actions-bar">
+              <button class="btn btn-outline-white btn-sm" type="button" id="save-audit-lead-btn">Save to CRM</button>
+              <button class="btn btn-white btn-sm" type="button" id="open-outreach-btn" onclick="generateOutreach()">Draft outreach</button>
+              <button class="btn btn-outline-white btn-sm" type="button" onclick="window.print()">Print report</button>
+            </div>
+          </div>
         </section>
 
         <section class="score-ring-grid" aria-label="Heuristic check results">
@@ -75,6 +109,38 @@
       </main>
     </div>
   </div>
+
+  <!-- OUTREACH DRAFT MODAL -->
+  <div class="modal-overlay" id="outreach-modal" role="dialog" aria-modal="true" aria-labelledby="outreach-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="outreach-modal-title">Draft Outreach Message</h3>
+        <button class="modal-close" type="button" onclick="document.getElementById('outreach-modal').classList.remove('open')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="outreach-toolbar">
+          <div>
+            <label for="outreach-tone">Tone:</label>
+            <select id="outreach-tone" class="form-select">
+              <option value="consultative">Consultative</option>
+              <option value="direct">Direct fix</option>
+              <option value="technical">Technical summary</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="regenerate-outreach-btn" onclick="generateOutreach()">Regenerate draft</button>
+        </div>
+        <label for="outreach-text" class="eyebrow" style="margin-bottom:6px">Editable email draft</label>
+        <textarea id="outreach-text" class="outreach-textarea" placeholder="Click Draft outreach after running a website check…"></textarea>
+        <div class="outreach-meta" id="outreach-provider-label">Grounded in observed audit findings. Verify every claim before sending.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('outreach-modal').classList.remove('open')">Close</button>
+        <a id="mailto-outreach-link" class="btn btn-secondary" href="#" hidden>Open Mail App</a>
+        <button type="button" class="btn btn-primary" onclick="copyOutreach()">Copy Draft</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" aria-live="polite"></div>
   <script src="runtime-config.js"></script>
   <script src="js/main.js"></script>

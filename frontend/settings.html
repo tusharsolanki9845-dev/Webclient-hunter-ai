@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20260822-prospect-ui">
 </head>
 <body>
 <div class="app-layout">
@@ -26,18 +26,19 @@
       <a href="settings.html" class="active"><span class="nav-icon">⚙️</span> Settings</a>
     </nav>
     <div class="sidebar-upgrade">
-      <div class="sidebar-upgrade-label">Free early access</div>
-      <div class="sidebar-upgrade-sub">Usage protection enabled</div>
-      <div class="sidebar-upgrade-bar"><div class="sidebar-upgrade-bar-fill" style="width:18%"></div></div>
-      <a href="#panel-billing" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Plan details</a>
+      <div class="sidebar-upgrade-label">Zero-cost workspace</div>
+      <div class="sidebar-upgrade-sub">Rate-limited public sources &amp; local export</div>
+      <a href="#panel-billing" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" data-open-panel="panel-billing">Workspace overview</a>
     </div>
     <div class="sidebar-footer">
       <div class="sidebar-user">
-        <div class="avatar">AC</div>
-        <div><div class="sidebar-user-name">Account</div><div class="sidebar-user-plan">Free early access</div>
+        <div class="avatar">WC</div>
+        <div>
+          <div class="sidebar-user-name">Account</div>
+          <div class="sidebar-user-plan">Your workspace</div>
         </div>
-        <button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" title="Sign out">Sign Out</div>
       </div>
+      <button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" title="Sign out" type="button">Sign Out</button>
     </div>
   </aside>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
@@ -60,11 +61,11 @@
         <!-- Settings Nav -->
         <nav class="settings-nav" aria-label="Settings sections">
           <button class="settings-nav-item active" data-panel="panel-profile">👤 Profile</button>
-          <button class="settings-nav-item" data-panel="panel-api">🔑 API Keys</button>
+          <button class="settings-nav-item" data-panel="panel-api">🔌 API Connection</button>
           <button class="settings-nav-item" data-panel="panel-appearance">🎨 Appearance</button>
-          <button class="settings-nav-item" data-panel="panel-notifications">🔔 Notifications</button>
-          <button class="settings-nav-item" data-panel="panel-billing">💳 Billing</button>
-          <button class="settings-nav-item" data-panel="panel-danger" style="color:var(--red-500)">⚠️ Danger Zone</button>
+          <button class="settings-nav-item" data-panel="panel-notifications">🔔 Preferences</button>
+          <button class="settings-nav-item" data-panel="panel-billing">📊 Workspace Data</button>
+          <button class="settings-nav-item" data-panel="panel-danger" style="color:var(--red-500)">⚠️ Reset &amp; Cleanup</button>
         </nav>
 
         <!-- Panels -->
@@ -75,10 +76,10 @@
             <div class="settings-section">
               <div class="settings-section-title">Profile Settings</div>
               <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
-                <div class="avatar" style="width:64px;height:64px;font-size:1.4rem">AC</div>
+                <div class="avatar" id="settings-avatar" style="width:64px;height:64px;font-size:1.4rem">WC</div>
                 <div>
-                  <div style="font-weight:700;color:var(--gray-900);margin-bottom:2px">Your workspace</div>
-                  <div style="font-size:.78rem;color:var(--gray-400)">Free early access · usage limits protect the service</div>
+                  <div id="settings-profile-heading" style="font-weight:700;color:var(--gray-900);margin-bottom:2px">Your workspace</div>
+                  <div style="font-size:.78rem;color:var(--gray-400)">Sender details are used to sign drafted outreach messages.</div>
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:14px">
@@ -95,29 +96,28 @@
                 <div class="form-row">
                   <div class="form-group">
                     <label for="s-company">Company / Agency</label>
-                    <input type="text" class="form-input" id="s-company" placeholder="Agency or company name">
+                    <input type="text" class="form-input" id="s-company" placeholder="Agency or studio name">
                   </div>
                   <div class="form-group">
                     <label for="s-website">Your Website</label>
-                    <input type="url" class="form-input" id="s-website" placeholder="https://youragency.com">
+                    <input type="url" class="form-input" id="s-website" placeholder="https://yourstudio.com">
                   </div>
                 </div>
-                <button class="btn btn-primary" id="save-profile-btn" style="align-self:flex-start">Save Profile</button>
+                <button class="btn btn-primary" id="save-profile-btn" type="button" style="align-self:flex-start">Save Profile</button>
               </div>
             </div>
             <div class="settings-section">
               <div class="settings-section-title">Change Password</div>
               <div style="display:flex;flex-direction:column;gap:12px;max-width:360px">
                 <div class="form-group">
-                  <label for="s-current-pw">Current Password</label>
-                  <input type="password" class="form-input" id="s-current-pw" placeholder="••••••••">
+                  <label for="s-new-pw">New Password <span style="color:var(--gray-400);font-weight:400">(min 12 chars)</span></label>
+                  <input type="password" class="form-input" id="s-new-pw" placeholder="Enter a new strong password" minlength="12">
                 </div>
                 <div class="form-group">
-                  <label for="s-new-pw">New Password</label>
-                  <input type="password" class="form-input" id="s-new-pw" placeholder="••••••••">
+                  <label for="s-confirm-pw">Confirm New Password</label>
+                  <input type="password" class="form-input" id="s-confirm-pw" placeholder="Repeat new password" minlength="12">
                 </div>
-                <button class="btn btn-secondary" style="align-self:flex-start"
-                  onclick="Toast.info('Feature coming soon')">Update Password</button>
+                <button class="btn btn-secondary" id="update-password-btn" type="button" style="align-self:flex-start">Update Password</button>
               </div>
             </div>
           </section>
@@ -125,17 +125,17 @@
           <!-- CONNECTION -->
           <section class="glass-card settings-panel" id="panel-api" style="padding:24px">
             <div class="settings-section">
-              <div class="settings-section-title">Connection</div>
-              <p style="font-size:.85rem;margin-bottom:18px">This browser only stores the backend address. Configure Supabase and OpenAI credentials as server environment variables; never paste service-role or OpenAI secrets here.</p>
+              <div class="settings-section-title">Backend API Connection</div>
+              <p style="font-size:.85rem;margin-bottom:18px">This browser stores only the public API base URL. Supabase and AI provider credentials live securely on the server.</p>
               <div style="display:flex;flex-direction:column;gap:16px">
                 <div class="form-group">
                   <label for="backend-url">Backend API URL</label>
                   <input type="url" class="form-input" id="backend-url" placeholder="https://your-backend.example.com">
-                  <span style="font-size:.72rem;color:var(--gray-400)">Use HTTPS in production. The backend holds all database and AI credentials securely.</span>
+                  <span style="font-size:.72rem;color:var(--gray-400)">Use HTTPS in production (HTTP is allowed only for localhost development).</span>
                 </div>
-                <div style="display:flex;gap:10px">
-                  <button class="btn btn-primary" id="save-api-btn">Save Connection</button>
-                  <button class="btn btn-secondary" id="test-api-btn">Test Connection</button>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn btn-primary" id="save-api-btn" type="button">Save Connection</button>
+                  <button class="btn btn-secondary" id="test-api-btn" type="button">Test Connection</button>
                 </div>
               </div>
             </div>
@@ -150,64 +150,62 @@
                 <label class="toggle"><input type="checkbox" id="dark-mode-toggle"><span class="toggle-slider"></span></label>
               </div>
               <div class="toggle-row">
-                <div class="toggle-info"><h4>Compact Sidebar</h4><p>Show icons only in the sidebar</p></div>
-                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+                <div class="toggle-info"><h4>Compact Sidebar</h4><p>Keep navigation collapsed to icons on desktop</p></div>
+                <label class="toggle"><input type="checkbox" id="compact-sidebar-toggle"><span class="toggle-slider"></span></label>
               </div>
               <div class="toggle-row">
-                <div class="toggle-info"><h4>Animations</h4><p>Enable smooth transitions and animations</p></div>
-                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                <div class="toggle-info"><h4>Animations</h4><p>Enable subtle transitions across panels and cards</p></div>
+                <label class="toggle"><input type="checkbox" id="animations-toggle" checked><span class="toggle-slider"></span></label>
               </div>
             </div>
           </section>
 
-          <!-- NOTIFICATIONS -->
+          <!-- PREFERENCES -->
           <section class="glass-card settings-panel" id="panel-notifications" style="padding:24px">
             <div class="settings-section">
-              <div class="settings-section-title">Email Notifications</div>
+              <div class="settings-section-title">Outreach &amp; Workflow Preferences</div>
               <div class="toggle-row">
-                <div class="toggle-info"><h4>Weekly Lead Digest</h4><p>Summary of new leads in your target niches</p></div>
-                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                <div class="toggle-info"><h4>Default Discovery Region Reminder</h4><p>Keep your last searched area pre-filled on the Prospects screen</p></div>
+                <label class="toggle"><input type="checkbox" id="pref-remember-area" checked><span class="toggle-slider"></span></label>
               </div>
               <div class="toggle-row">
-                <div class="toggle-info"><h4>New Lead Alerts</h4><p>Get notified when high-scoring leads are discovered</p></div>
-                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                <div class="toggle-info"><h4>Include Security Summary in Drafts</h4><p>Mention HTTP/SSL or missing security header checks when drafting emails</p></div>
+                <label class="toggle"><input type="checkbox" id="pref-include-security" checked><span class="toggle-slider"></span></label>
               </div>
               <div class="toggle-row">
-                <div class="toggle-info"><h4>CRM Follow-up Reminders</h4><p>Reminders for leads that need follow-up</p></div>
-                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+                <div class="toggle-info"><h4>Confirm Before Deleting Leads</h4><p>Require confirmation before permanently removing CRM records</p></div>
+                <label class="toggle"><input type="checkbox" id="pref-confirm-delete" checked><span class="toggle-slider"></span></label>
               </div>
               <div style="margin-top:18px">
-                <button class="btn btn-primary" onclick="Toast.success('Notification preferences saved')">Save Preferences</button>
+                <button class="btn btn-primary" id="save-notifications-btn" type="button">Save Preferences</button>
               </div>
             </div>
           </section>
 
-          <!-- BILLING -->
+          <!-- WORKSPACE DATA -->
           <section class="glass-card settings-panel" id="panel-billing" style="padding:24px">
             <div class="settings-section">
-              <div class="settings-section-title">Billing &amp; Plan</div>
+              <div class="settings-section-title">Workspace Overview &amp; Export</div>
               <div style="background:var(--gradient-subtle);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
                 <div>
-                  <div style="font-weight:700;color:var(--gray-900);font-size:1rem">Free early-access workspace</div>
-                  <div style="font-size:.8rem;color:var(--gray-500);margin-top:3px">No payment method is stored and no charge is made here.</div>
+                  <div style="font-weight:700;color:var(--gray-900);font-size:1rem">Open Workspace (Zero-Cost Stack)</div>
+                  <div style="font-size:.8rem;color:var(--gray-500);margin-top:3px">Uses public OpenStreetMap data, on-demand HTML &amp; PageSpeed checks, and built-in outreach composition.</div>
                 </div>
                 <span class="badge badge-green">Active</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
                 <div class="glass-card" style="padding:14px;border-radius:var(--radius-md)">
-                  <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:4px">Audits Used</div>
-                  <div style="font-size:1.4rem;font-weight:800;color:var(--gray-900)">Protected <span style="font-size:.82rem;font-weight:400;color:var(--gray-400)">by API limits</span></div>
-                  <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" data-score="18" style="width:0%"></div></div>
+                  <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:4px">Saved Leads</div>
+                  <div style="font-size:1.5rem;font-weight:800;color:var(--gray-900)" id="workspace-leads-count">—</div>
                 </div>
                 <div class="glass-card" style="padding:14px;border-radius:var(--radius-md)">
-                  <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:4px">Leads Saved</div>
-                  <div style="font-size:1.4rem;font-weight:800;color:var(--gray-900)">Workspace data <span style="font-size:.82rem;font-weight:400;color:var(--gray-400)">managed in CRM</span></div>
-                  <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" data-score="36" style="width:0%"></div></div>
+                  <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:4px">Audited Leads</div>
+                  <div style="font-size:1.5rem;font-weight:800;color:var(--gray-900)" id="workspace-audited-count">—</div>
                 </div>
               </div>
-              <div style="display:flex;gap:10px">
-                <button class="btn btn-primary" onclick="Toast.info('Billing is not connected in the free early-access release.')">Billing status</button>
-                <button class="btn btn-secondary" onclick="Toast.info('Paid plans will be announced after early-access validation.')">Paid plans</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" id="export-workspace-btn" type="button">⇩ Export Workspace JSON</button>
+                <a href="crm.html" class="btn btn-secondary">Open CRM Pipeline</a>
               </div>
             </div>
           </section>
@@ -215,24 +213,21 @@
           <!-- DANGER ZONE -->
           <section class="glass-card settings-panel" id="panel-danger" style="padding:24px;border-color:rgba(239,68,68,.25)">
             <div class="settings-section">
-              <div class="settings-section-title" style="color:var(--red-500)">Danger Zone</div>
+              <div class="settings-section-title" style="color:var(--red-500)">Reset &amp; Cleanup</div>
               <div style="display:flex;flex-direction:column;gap:12px">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--red-50);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-md);flex-wrap:wrap;gap:10px">
                   <div>
                     <div style="font-weight:600;color:var(--gray-900);font-size:.875rem">Clear All Saved Leads</div>
-                    <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">Permanently delete every lead in this workspace</div>
+                    <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">Permanently delete every saved lead in this workspace</div>
                   </div>
                   <button class="btn btn-danger btn-sm" id="clear-leads-btn" type="button">Clear Leads</button>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--red-50);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-md);flex-wrap:wrap;gap:10px">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);flex-wrap:wrap;gap:10px">
                   <div>
-                    <div style="font-weight:600;color:var(--gray-900);font-size:.875rem">Delete Account</div>
-                    <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">Permanently delete your account and all data</div>
+                    <div style="font-weight:600;color:var(--gray-900);font-size:.875rem">Reset Browser Preferences &amp; Demo Data</div>
+                    <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">Clear local theme, custom API URL override, and reset demo leads to defaults</div>
                   </div>
-                  <button class="btn btn-danger btn-sm"
-                    onclick="Toast.warning('Please contact support@wchai.com to delete your account')">
-                    Delete Account
-                  </button>
+                  <button class="btn btn-secondary btn-sm" id="reset-local-btn" type="button">Reset Local State</button>
                 </div>
               </div>
             </div>

@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20260822-prospect-ui">
 </head>
 <body>
 <div class="app-layout">
@@ -26,18 +26,19 @@
       <a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
     </nav>
     <div class="sidebar-upgrade">
-      <div class="sidebar-upgrade-label">Pro Plan</div>
-      <div class="sidebar-upgrade-sub">87 / 200 audits used</div>
-      <div class="sidebar-upgrade-bar"><div class="sidebar-upgrade-bar-fill" style="width:43%"></div></div>
-      <a href="settings.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Upgrade</a>
+      <div class="sidebar-upgrade-label">Evidence-first CRM</div>
+      <div class="sidebar-upgrade-sub">Track only prospects you review and qualify</div>
+      <a href="reports.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Run website audit</a>
     </div>
     <div class="sidebar-footer">
       <div class="sidebar-user">
-        <div class="avatar">AJ</div>
-        <div><div class="sidebar-user-name">Alex Johnson</div><div class="sidebar-user-plan">Pro Plan</div>
+        <div class="avatar">WC</div>
+        <div>
+          <div class="sidebar-user-name">Account</div>
+          <div class="sidebar-user-plan">Your workspace</div>
         </div>
-        <button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" title="Sign out">Sign Out</div>
       </div>
+      <button id="logout-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-top:8px;justify-content:center" title="Sign out" type="button">Sign Out</button>
     </div>
   </aside>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
@@ -51,7 +52,9 @@
       </div>
       <div class="topbar-right">
         <button class="dark-toggle" aria-label="Toggle theme">🌙</button>
-        <a href="search.html" class="btn btn-primary btn-sm">+ Add Leads</a>
+        <button class="btn btn-secondary btn-sm" id="export-crm-btn" type="button">⇩ Export CSV</button>
+        <button class="btn btn-secondary btn-sm" id="add-lead-btn" type="button">+ New Lead</button>
+        <a href="search.html" class="btn btn-primary btn-sm">🔍 Discover</a>
       </div>
     </header>
 
@@ -93,7 +96,7 @@
         </div>
         <div class="crm-search-wrap">
           <input type="search" class="form-input" id="crm-search-input"
-            placeholder="Search leads…" style="max-width:200px" aria-label="Search leads">
+            placeholder="Search leads…" style="max-width:220px" aria-label="Search leads">
         </div>
       </div>
 
@@ -123,7 +126,7 @@
   </div>
 </div>
 
-<!-- EDIT MODAL -->
+<!-- EDIT / CREATE MODAL -->
 <div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
   <div class="modal">
     <div class="modal-header">
@@ -135,6 +138,20 @@
         <div class="form-group">
           <label for="edit-name">Business Name</label>
           <input type="text" class="form-input" id="edit-name" placeholder="Business name">
+        </div>
+        <div class="form-group" id="edit-url-group" hidden>
+          <label for="edit-url">Website URL</label>
+          <input type="url" class="form-input" id="edit-url" placeholder="https://example-business.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-niche">Niche</label>
+            <input type="text" class="form-input" id="edit-niche" placeholder="e.g. Dentist">
+          </div>
+          <div class="form-group">
+            <label for="edit-location">Location</label>
+            <input type="text" class="form-input" id="edit-location" placeholder="e.g. Austin, TX">
+          </div>
         </div>
         <div class="form-group">
           <label for="edit-status">Status</label>
@@ -154,8 +171,8 @@
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-secondary" id="modal-cancel-btn2" onclick="document.getElementById('edit-modal').classList.remove('open')">Cancel</button>
-      <button class="btn btn-primary" id="modal-save-btn">Save Changes</button>
+      <button class="btn btn-secondary" id="modal-cancel-btn2" type="button">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" type="button">Save Changes</button>
     </div>
   </div>
 </div>

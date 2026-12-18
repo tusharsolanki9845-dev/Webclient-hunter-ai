@@ -39,6 +39,20 @@ async function runAudit(req, res) {
   });
   if (error) throw error;
 
+  if (ownedLeadId) {
+    const { error: leadUpdateError } = await req.supabase
+      .from('leads')
+      .update({
+        seo_score: report.scores.seo,
+        speed_score: report.scores.speed,
+        mobile_score: report.scores.mobile,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', ownedLeadId)
+      .eq('user_id', req.user.id);
+    if (leadUpdateError) throw leadUpdateError;
+  }
+
   return res.json({ data: report });
 }
 

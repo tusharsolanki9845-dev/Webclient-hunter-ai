@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const { validate, signupRules, loginRules, profileRules } = require('../utils/validators');
+const { validate, signupRules, loginRules, profileRules, passwordUpdateRules } = require('../utils/validators');
 const { supabaseAuth, supabaseOAuth, createUserClient } = require('../services/supabase.service');
 const { requireAuth } = require('../middleware/auth.middleware');
 const { asyncHandler } = require('../middleware/error.middleware');
@@ -76,9 +76,22 @@ router.post('/signup', signupRules, validate, asyncHandler(async (req, res) => {
     if (error?.status === 429 || error?.code === 'over_email_send_rate_limit') {
       return res.status(429).json({ error: 'Too many confirmation emails were requested. Please wait a few minutes and try again.' });
     }
+    if (/already\s+registered/i.test(String(error?.message || ''))) {
+      return res.status(409).json({ error: 'An account with this email already exists. Try signing in instead.' });
+    }
     return res.status(400).json({ error: 'Unable to create the account. Check your details and try again.' });
   }
+  if (data.session?.access_token) {
+    const payload = await sessionPayload(data.session.access_token, data.user);
+    return res.status(201).json({
+      ...payload,
+      autoSignedIn: true,
+      message: 'Account created and signed in.',
+      userId: data.user.id,
+    });
+  }
   return res.status(201).json({
+    autoSignedIn: false,
     message: 'Account created. Please confirm your email before signing in.',
     userId: data.user.id,
   });
@@ -144,6 +157,12 @@ router.patch('/profile', requireAuth, profileRules, validate, asyncHandler(async
   if (profileError || !profile) return res.status(400).json({ error: 'Unable to update the profile.' });
 
   return res.json({ data: { id: data.user.id, email: data.user.email, name, company, website } });
+}));
+
+router.post('/password', requireAuth, passwordUpdateRules, validate, asyncHandler(async (req, res) => {
+  const { error } = await req.supabase.auth.updateUser({ password: req.body.newPassword });
+  if (error) return res.status(400).json({ error: error.message || 'Unable to update your password.' });
+  return res.json({ message: 'Password updated successfully.' });
 }));
 
 router.post('/logout', requireAuth, asyncHandler(async (req, res) => {

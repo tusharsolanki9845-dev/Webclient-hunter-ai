@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebClient Hunter AI – Business Research and Website Review</title>
-  <meta name="description" content="A product preview for researching businesses, reviewing website signals, drafting outreach, and organising follow-up.">
+  <title>WebClient Hunter AI – Business Research and Website Audits</title>
+  <meta name="description" content="Find local businesses, run evidence-first website checks, draft honest outreach, and track follow-ups in one workspace.">
   <meta property="og:title" content="WebClient Hunter AI">
-  <meta property="og:description" content="A product preview for business research, website review, outreach drafting, and follow-up organisation.">
+  <meta property="og:description" content="Find local businesses, inspect real website signals, draft grounded outreach, and manage your pipeline.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#4F46E5">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20260822-prospect-ui">
 </head>
 <body>
 
@@ -29,14 +29,14 @@
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#pricing">Workspace</a></li>
         <li><a href="dashboard.html">Dashboard</a></li>
       </ul>
       <div class="nav-actions">
         <button class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
         <button id="installApp" class="btn btn-secondary btn-sm" type="button" hidden>Install app</button>
-        <a href="dashboard.html" class="btn btn-secondary btn-sm">Sign In</a>
-        <a href="dashboard.html" class="btn btn-gradient btn-sm">Open Preview →</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="search.html#demo=1" class="btn btn-gradient btn-sm">Try Live Demo →</a>
         <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -50,12 +50,12 @@
   <button class="mobile-nav-close" aria-label="Close menu">✕</button>
   <a href="#features" onclick="document.getElementById('mobile-nav').classList.remove('open')">Features</a>
   <a href="#how-it-works" onclick="document.getElementById('mobile-nav').classList.remove('open')">How It Works</a>
-  <a href="#pricing" onclick="document.getElementById('mobile-nav').classList.remove('open')">Pricing</a>
+  <a href="#pricing" onclick="document.getElementById('mobile-nav').classList.remove('open')">Workspace</a>
   <div class="mobile-nav-divider"></div>
   <a href="dashboard.html#demo=1">Dashboard Demo</a>
-  <a href="search.html#demo=1">Search Leads</a>
+  <a href="search.html#demo=1">Prospect Demo</a>
   <div class="mobile-nav-divider"></div>
-  <a href="dashboard.html" class="btn btn-gradient" style="text-align:center;margin-top:8px">Open Preview →</a>
+  <a href="login.html" class="btn btn-gradient" style="text-align:center;margin-top:8px">Sign In →</a>
 </nav>
 
 <!-- HERO -->
@@ -67,20 +67,20 @@
   </div>
   <div class="container">
     <div class="hero-content">
-      <div class="hero-badge fade-in"><span class="hero-badge-dot"></span> AI-Powered Lead Generation</div>
+      <div class="hero-badge fade-in"><span class="hero-badge-dot"></span> Zero-Cost Lead Discovery &amp; Audits</div>
       <h1 id="hero-heading" class="fade-in delay-1">
-        Research Businesses and<br><span class="gradient-text">Review Their Websites</span>
+        Find Real Businesses.<br><span class="gradient-text">Audit Sites with Evidence.</span>
       </h1>
-      <p class="hero-desc fade-in delay-2">Use business discovery, website checks, outreach drafting, and pipeline organisation in one product-preview workflow.</p>
+      <p class="hero-desc fade-in delay-2">Search OpenStreetMap listings, run real HTML and Lighthouse checks, draft factual outreach, and organize your pipeline in one workspace.</p>
       <div class="hero-cta fade-in delay-3">
-        <a href="dashboard.html" class="btn btn-gradient btn-lg">Open Product Preview →</a>
-        <a href="search.html#demo=1" class="btn btn-secondary btn-lg">See Live Demo</a>
+        <a href="login.html?tab=signup" class="btn btn-gradient btn-lg">Create Free Workspace →</a>
+        <a href="search.html#demo=1" class="btn btn-secondary btn-lg">Explore Live Demo</a>
       </div>
       <div class="hero-stats fade-in delay-3">
-        <div class="hero-stat"><div class="hero-stat-num">Search</div><div class="hero-stat-label">Find businesses by niche and location</div></div>
-        <div class="hero-stat"><div class="hero-stat-num">Audit</div><div class="hero-stat-label">Review website improvement signals</div></div>
-        <div class="hero-stat"><div class="hero-stat-num">Draft</div><div class="hero-stat-label">Prepare outreach from the findings</div></div>
-        <div class="hero-stat"><div class="hero-stat-num">Track</div><div class="hero-stat-label">Keep prospective-client work organised</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">Search</div><div class="hero-stat-label">OpenStreetMap business discovery</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">Audit</div><div class="hero-stat-label">On-demand SEO, mobile &amp; speed signals</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">Draft</div><div class="hero-stat-label">Editable outreach tied to findings</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">Track</div><div class="hero-stat-label">Private CRM pipeline &amp; CSV export</div></div>
       </div>
     </div>
   </div>
@@ -92,38 +92,38 @@
     <div class="section-header">
       <span class="section-eyebrow">Features</span>
       <h2 id="features-heading">Tools for <span class="gradient-text">Client Research</span></h2>
-      <p>Explore the interface for discovering businesses, reviewing websites, preparing outreach, and organising follow-up.</p>
+      <p>Discover mapped businesses, inspect homepage health, compose outreach from verified findings, and manage follow-ups.</p>
     </div>
     <div class="features-grid">
       <div class="glass-card feature-card fade-in">
         <div class="feature-icon blue">🔍</div>
-        <h3>Smart Business Discovery</h3>
-        <p>Search businesses by niche and location, then use the available filters to focus your research.</p>
+        <h3>OpenStreetMap Discovery</h3>
+        <p>Find businesses by category and area that already publish a website, or import your own CSV list cleanly.</p>
       </div>
       <div class="glass-card feature-card fade-in delay-1">
         <div class="feature-icon purple">⚡</div>
-        <h3>Instant Website Audits</h3>
-        <p>Review configured SEO, page-speed, mobile, and security signals and use the report as a starting point for your own assessment.</p>
+        <h3>Heuristic &amp; PageSpeed Checks</h3>
+        <p>Inspect SEO tags, viewport setup, HTTPS headers, and optional Google PageSpeed Insights mobile lab scores.</p>
       </div>
       <div class="glass-card feature-card fade-in delay-2">
         <div class="feature-icon green">🤖</div>
-        <h3>AI Outreach Generator</h3>
-        <p>Generate an editable outreach draft from selected website findings, then review its accuracy before sending it.</p>
+        <h3>Grounded Outreach Composer</h3>
+        <p>Generate concise, editable cold emails based directly on observed audit issues—zero invented metrics or hype.</p>
       </div>
       <div class="glass-card feature-card fade-in">
         <div class="feature-icon yellow">📊</div>
-        <h3>Built-in CRM</h3>
-        <p>Organise prospective-client status and notes in one place to support a consistent follow-up process.</p>
+        <h3>Built-in CRM Pipeline</h3>
+        <p>Filter leads by niche, location, or stage, keep notes organized, and export your pipeline to CSV anytime.</p>
       </div>
       <div class="glass-card feature-card fade-in delay-1">
-        <div class="feature-icon blue">📈</div>
-        <h3>Performance Dashboard</h3>
-        <p>View the leads, audits, and outreach records saved in the workspace.</p>
+        <div class="feature-icon blue">🔒</div>
+        <h3>SSRF-Hardened Server</h3>
+        <p>Public-only URL validation, per-user database isolation via Supabase RLS, and safe server-side header inspection.</p>
       </div>
       <div class="glass-card feature-card fade-in delay-2">
-        <div class="feature-icon purple">🔒</div>
-        <h3>White-Label Reports</h3>
-        <p>Prepare branded audit reports for review before sharing them with a prospective client.</p>
+        <div class="feature-icon purple">📄</div>
+        <h3>Print-Ready Diagnostics</h3>
+        <p>Print clean website diagnostic sheets to share during discovery calls or attach to proposals.</p>
       </div>
     </div>
   </div>
@@ -135,67 +135,63 @@
     <div class="section-header">
       <span class="section-eyebrow">How It Works</span>
       <h2 id="hiw-heading">A <span class="gradient-text">Four-Step Workflow</span></h2>
-      <p>Use the workflow to prepare client-research material, and independently verify each finding before making contact.</p>
+      <p>Move cleanly from open-data discovery to verified technical notes and personal outreach.</p>
     </div>
     <div class="steps-grid">
-      <div class="glass-card step-card fade-in"><div class="step-num">1</div><h3>Search & Discover</h3><p>Enter a niche and location to create a list of businesses for research.</p></div>
-      <div class="glass-card step-card fade-in delay-1"><div class="step-num">2</div><h3>Review Website Signals</h3><p>Run an available website check and review the reported SEO, speed, mobile, and security signals.</p></div>
-      <div class="glass-card step-card fade-in delay-2"><div class="step-num">3</div><h3>Prepare Outreach</h3><p>Create an editable draft based on the findings, then verify the details and tailor it before use.</p></div>
-      <div class="glass-card step-card fade-in delay-3"><div class="step-num">4</div><h3>Organise Follow-Up</h3><p>Record research notes and follow-up status in the workspace.</p></div>
+      <div class="glass-card step-card fade-in"><div class="step-num">1</div><h3>Search &amp; Import</h3><p>Query a category and city via OpenStreetMap or paste rows from your own spreadsheet.</p></div>
+      <div class="glass-card step-card fade-in delay-1"><div class="step-num">2</div><h3>Run Website Checks</h3><p>Inspect SEO markup, response timing, mobile tags, security headers, and PageSpeed scores.</p></div>
+      <div class="glass-card step-card fade-in delay-2"><div class="step-num">3</div><h3>Draft Outreach</h3><p>Create an editable draft citing concrete page findings, then tailor it before sending.</p></div>
+      <div class="glass-card step-card fade-in delay-3"><div class="step-num">4</div><h3>Manage Follow-Up</h3><p>Save qualified leads to your CRM, track stage progress, and export clean CSV snapshots.</p></div>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
+<!-- WORKSPACE TIERS -->
 <section class="section" id="pricing" aria-labelledby="pricing-heading">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Pricing</span>
-      <h2 id="pricing-heading">Explore the <span class="gradient-text">Product Preview</span></h2>
-      <p>This public release demonstrates the product workflow. Billing and paid-plan enrolment are not active here.</p>
+      <span class="section-eyebrow">Access</span>
+      <h2 id="pricing-heading">Start <span class="gradient-text">Right Away</span></h2>
+      <p>Use the instant browser demo without an account, or create a private workspace backed by Supabase.</p>
     </div>
     <div class="pricing-grid">
       <div class="glass-card pricing-card fade-in">
-        <div class="pricing-plan">Starter preview</div>
-        <div class="pricing-price">Preview</div>
-        <div class="pricing-desc">A workflow overview for independent professionals</div>
+        <div class="pricing-plan">Instant Demo</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Explore discovery, audits, outreach, and CRM in your browser</div>
         <ul class="pricing-features">
-          <li><span class="check">✓</span> Lead-search workspace</li>
-          <li><span class="check">✓</span> Website-review workspace</li>
-          <li><span class="check">✓</span> AI outreach generator</li>
-          <li><span class="check">✓</span> Basic CRM</li>
-          <li><span class="check">✓</span> Preview interface</li>
+          <li><span class="check">✓</span> No signup required</li>
+          <li><span class="check">✓</span> Interactive prospect search</li>
+          <li><span class="check">✓</span> Sample website audits &amp; drafts</li>
+          <li><span class="check">✓</span> Session-persisted CRM board</li>
         </ul>
-        <a href="dashboard.html" class="btn btn-secondary" style="width:100%;justify-content:center">Open preview</a>
+        <a href="search.html#demo=1" class="btn btn-secondary" style="width:100%;justify-content:center">Open Live Demo</a>
       </div>
       <div class="glass-card pricing-card featured fade-in delay-1">
-        <div class="pricing-popular"><span class="badge badge-blue">Most Popular</span></div>
-        <div class="pricing-plan">Pro preview</div>
-        <div class="pricing-price">Preview</div>
-        <div class="pricing-desc">A workflow overview for growing teams</div>
+        <div class="pricing-popular"><span class="badge badge-blue">Recommended</span></div>
+        <div class="pricing-plan">Free Workspace</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Live web audits, PageSpeed reports, and private CRM sync</div>
         <ul class="pricing-features">
-          <li><span class="check">✓</span> Lead-search workspace</li>
-          <li><span class="check">✓</span> Website-review workspace</li>
-          <li><span class="check">✓</span> Advanced AI outreach</li>
-          <li><span class="check">✓</span> Full CRM + pipeline</li>
-          <li><span class="check">✓</span> White-label PDF reports</li>
-          <li><span class="check">✓</span> Preview interface</li>
+          <li><span class="check">✓</span> Live OpenStreetMap search</li>
+          <li><span class="check">✓</span> Real server-side HTML audits</li>
+          <li><span class="check">✓</span> Google PageSpeed Insights lab checks</li>
+          <li><span class="check">✓</span> Private Supabase CRM + CSV export</li>
+          <li><span class="check">✓</span> Grounded outreach drafting</li>
         </ul>
-        <a href="dashboard.html" class="btn btn-gradient" style="width:100%;justify-content:center">Open preview →</a>
+        <a href="login.html?tab=signup" class="btn btn-gradient" style="width:100%;justify-content:center">Create Free Account →</a>
       </div>
       <div class="glass-card pricing-card fade-in delay-2">
-        <div class="pricing-plan">Agency preview</div>
-        <div class="pricing-price">Preview</div>
-        <div class="pricing-desc">A workflow overview for multi-client operations</div>
+        <div class="pricing-plan">Self-Hosted API</div>
+        <div class="pricing-price">Open</div>
+        <div class="pricing-desc">Run with your own Supabase, OpenAI, Groq, or Gemini keys</div>
         <ul class="pricing-features">
-          <li><span class="check">✓</span> Lead-search workspace</li>
-          <li><span class="check">✓</span> Website-review workspace</li>
-          <li><span class="check">✓</span> Outreach-drafting workspace</li>
-          <li><span class="check">✓</span> CRM workspace</li>
-          <li><span class="check">✓</span> Report workspace</li>
-          <li><span class="check">✓</span> Preview interface</li>
+          <li><span class="check">✓</span> Full source code included</li>
+          <li><span class="check">✓</span> Custom Render or Node host</li>
+          <li><span class="check">✓</span> Optional OpenAI / Groq / Gemini keys</li>
+          <li><span class="check">✓</span> Configurable rate limits &amp; CORS</li>
         </ul>
-        <a href="dashboard.html" class="btn btn-secondary" style="width:100%;justify-content:center">Open preview</a>
+        <a href="settings.html" class="btn btn-secondary" style="width:100%;justify-content:center">Connection Settings</a>
       </div>
     </div>
   </div>
@@ -205,12 +201,23 @@
 <section class="section">
   <div class="container">
     <div class="cta-section">
-      <h2>Explore the <span style="opacity:.9">Research Workflow</span></h2>
-      <p>Explore the workflow, assess its fit for your process, and use only findings you have independently verified.</p>
+      <h2>Inspect Real Signals.<br><span style="opacity:.9">Send Better Outreach.</span></h2>
+      <p>Start with real evidence from public business listings and homepage checks, then track every conversation cleanly.</p>
       <div class="cta-buttons">
-        <a href="dashboard.html" class="btn btn-white btn-lg">Open Product Preview →</a>
-        <a href="search.html" class="btn btn-outline-white btn-lg">See Live Demo</a>
+        <a href="login.html" class="btn btn-white btn-lg">Sign In to Workspace →</a>
+        <a href="search.html#demo=1" class="btn btn-outline-white btn-lg">Explore Live Demo</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL / DATA DISCLOSURE -->
+<section class="section section-alt" id="legal" aria-labelledby="legal-heading">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:24px">
+      <span class="section-eyebrow">Data &amp; Responsible Use</span>
+      <h2 id="legal-heading">Privacy, Sources, and Boundaries</h2>
+      <p>Business discovery queries public OpenStreetMap data (&copy; OpenStreetMap contributors) on demand. Audits fetch only the public HTML page you submit, validate public IPs to block private networks, and never send emails automatically.</p>
     </div>
   </div>
 </section>
@@ -221,38 +228,38 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🎯</div>WebClient Hunter AI</a>
-        <p>A product preview for researching businesses, reviewing websites, and preparing outreach material.</p>
+        <p>Evidence-first local prospecting, website diagnostics, outreach drafting, and CRM tracking.</p>
       </div>
       <div class="footer-col">
-        <h4>Product</h4>
+        <h4>Workspace</h4>
         <ul class="footer-links">
           <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="search.html">Lead Search</a></li>
-          <li><a href="reports.html">Audit Reports</a></li>
-          <li><a href="crm.html">CRM</a></li>
+          <li><a href="search.html">Prospect Search</a></li>
+          <li><a href="reports.html">Website Checks</a></li>
+          <li><a href="crm.html">CRM Pipeline</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Quick Start</h4>
         <ul class="footer-links">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="login.html?tab=signup">Create Account</a></li>
+          <li><a href="search.html#demo=1">Interactive Demo</a></li>
+          <li><a href="settings.html">Settings</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Legal</h4>
+        <h4>Transparency</h4>
         <ul class="footer-links">
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#features">Capabilities</a></li>
+          <li><a href="#how-it-works">Workflow</a></li>
+          <li><a href="#legal">Privacy &amp; Data Sources</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2024 WebClient Hunter AI. All rights reserved.</p>
-      <p>Review all generated information independently before using it.</p>
+      <p>© 2026 WebClient Hunter AI.</p>
+      <p>Verify every website observation independently before contacting a business.</p>
     </div>
   </div>
 </footer>
